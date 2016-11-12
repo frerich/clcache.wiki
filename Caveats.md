@@ -24,3 +24,10 @@ To fix this, open the `.vcxproj` file of your project and extend (or add) the `G
     <TrackFileAccess>false</TrackFileAccess>
 </PropertyGroup>
 ```
+
+If you don't want to modify these properties in your `.vcxproj` file you pass them while invoking MSBuild directly. Other useful properties in combination with clcache are `/p:CLToolExe=clcache.exe /p:CLToolPath=c:\path\to\the\clcache`
+```
+msbuild.exe /p:TrackFileAccess=false /p:CLToolExe=clcache.exe /p:CLToolPath=c:\path\to\the\clcache
+```
+
+
