@@ -31,3 +31,12 @@ msbuild.exe /p:TrackFileAccess=false /p:CLToolExe=clcache.exe /p:CLToolPath=c:\p
 ```
 
 
+### Slow performance when using a clcache executable built via [PyInstaller](http://www.pyinstaller.org/)
+
+The [README file](https://github.com/frerich/clcache/blob/master/README.asciidoc) suggests to use [PyInstaller](http://www.pyinstaller.org/) to simplify deployment of clcache on build machines. While this is true, it [was noted](https://github.com/frerich/clcache/issues/232#issuecomment-264784428) that using the `--onefile` argument to `pyinstaller` might slow things down considerably.
+
+Indeed, the [documentation](https://pythonhosted.org/PyInstaller/operating-mode.html#bundling-to-one-file) explains:
+
+> The one executable file contains an embedded archive of all the Python modules used by your script, as well as compressed copies of any non-Python support files (e.g. .so files). The bootloader uncompresses the support files and writes copies into the the temporary folder. This can take a little time. That is why a one-file app is a little slower to start than a one-folder app.
+
+To avoid this overhead, make sure that you do not use the `--onefile` argument.
