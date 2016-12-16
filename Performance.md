@@ -2,15 +2,15 @@ The primary purpose of clcache is to make things faster. However, there are vari
 
 ### Use direct mode
 
-This one is easy, and it's actually the default: if possible, try to avoid using the `CLCACHE_NODIRECT` environment variable which enables the "classic" mode of operation involving calling the preprocessor to test for potentially cached object files. It is a slower than the 'direct' mode.
+This one is easy, and it's actually the default: if possible, try to avoid using the `CLCACHE_NODIRECT` environment variable which enables the "classic" mode of operation involving calling the preprocessor to test for potentially cached object files. It is slower than the 'direct' mode.
 
 ### Use hardlinking
 
-In case the cache directory is on the same drive as the build directory (i.e. object files don't need to be copied across different drives), consider setting the `CLCACHE_HARDLINK=1` environment variable. This will avoid that clcache copies files from the cache to the build directory. Instead, hard links are created - which is faster and reduces disk usage. This is especially useful on mechanical drives which typically are a low slower than SSDs.
+In case the cache directory is on the same drive as the build directory (i.e. object files don't need to be copied across different drives), consider setting the `CLCACHE_HARDLINK=1` environment variable. This will avoid that clcache copies files from the cache to the build directory. Instead, hard links are created - which is faster and reduces disk usage. This is especially useful on mechanical drives which typically are a lot slower than SSDs.
 
 ### Use 'clcachesrv'
 
-clcache -- especially for builds which cause a lot of cache hits -- spends a lot of time calculating hash sums of files. To avoid redoing this work over and over, it's much recomended to launch the `clcachesrv` server program and then use the `CLCACHE_SERVER=1` environment variable to make clcache use the server. The two programs will then communicate, causing `clcachesrv` to compute (and cache!) hash sums.
+clcache -- especially for builds which cause a lot of cache hits -- spends a lot of time calculating hash sums of files. To avoid redoing this work over and over, it's much recommended to launch the `clcachesrv` server program and then use the `CLCACHE_SERVER=1` environment variable to make clcache use the server. The two programs will then communicate, causing `clcachesrv` to compute (and cache!) hash sums.
 
 ### Avoid (live) virus scanning of the cache directory
 
