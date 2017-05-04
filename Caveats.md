@@ -40,3 +40,15 @@ Indeed, the [documentation](https://pythonhosted.org/PyInstaller/operating-mode.
 > The one executable file contains an embedded archive of all the Python modules used by your script, as well as compressed copies of any non-Python support files (e.g. .so files). The bootloader uncompresses the support files and writes copies into the the temporary folder. This can take a little time. That is why a one-file app is a little slower to start than a one-folder app.
 
 To avoid this overhead, make sure that you do not use the `--onefile` argument.
+
+### `clcachesrv` prevents deletion of directories containing include files for which hash sums are cached
+
+The way in which the `clcachesrv` server process for caching hash sums of include file works prevents that the directories containing such include files cannot be deleted anymore since `clcachesrv` monitors the file system to watch those files for changes (in order to invalidate the cached hash sum). See [this comment](https://github.com/frerich/clcache/pull/248#issuecomment-265455793) for some internal details on what's going on.
+
+To work around this problem, an `--exclude` argument can be passed to the `clcachesrv` to instruct it to not bother caching the hash sums of files in certain paths. The argument takes a regular expression (hence, special characters need to be escaped) and is used like
+
+```sh
+$ python clcachesrv.py --exclude \\build\\
+```
+
+Usually, there is no benefit in caching hash sums of file sin build directories - instead, just the include files of standard libraries (e.g. the C++ library or common 3rd party libraries) need to be considered.
