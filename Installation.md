@@ -27,5 +27,5 @@ pyinstaller clcache.py
 This will put the resulting `clcache.exe` binary and all its dependencies into
 a `dist\clcache` subdirectory. 
 
-*Note:* The `--onefile` argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the [[Caveats]] wiki page for some further discussion
+*Note:* The `--onefile` argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the [Caveats wiki page](https://github.com/frerich/clcache/wiki/Caveats#slow-performance-when-using-a-clcache-executable-built-via-pyinstaller) for some further discussion
 
