@@ -4,7 +4,7 @@ There are various approaches to integrating clcache in a build system. In princi
 
 A generic approach to integrating clcache into a build process is to
 
-1. generate an [[executable build|Building clcache]]
+1. generate an [[executable build|Installation]]
 2. rename `clcache.exe` to `cl.exe`
 3. _prepend_ the directory in which `clcache.exe` is stored to the `PATH` environment variable
 
@@ -12,7 +12,7 @@ This way, most build systems will pick up clcache transparently by calling `cl.e
 
 ### Integration for Visual Studio
 
-Some users have reported (see e.g. [#18](../issues/18)) that in order to make Visual Studio pick up `clcache`, the original compiler binary needs to be moved out of the way and replaced with an [[executable file|Building clcache]]:
+Some users have reported (see e.g. [#18](../issues/18)) that in order to make Visual Studio pick up `clcache`, the original compiler binary needs to be moved out of the way and replaced with an [[executable file|Installation]]:
 
 1. Rename `cl.exe` to e.g. `cl_original.exe`
 2. Rename `cl.exe.config` to e.g. `cl_original.exe.config`
