@@ -1,4 +1,4 @@
-clcache is written in the Python programming language, which in principle requires no dedicated compilation step. The script can be used as is. However, most approaches to [[integrating clcache|Integrating clcache]] into a build system benefit from having a callable program (e.g. an executable) available.
+clcache is written in the Python programming language, which in principle requires no dedicated installation step. The script can be used as is. However, most approaches to [[integrating clcache|Integrating clcache]] into a build system benefit from having a callable program (e.g. an executable) available.
 
 ### Installing an executable file via Chocolatey
 
