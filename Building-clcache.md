@@ -1,0 +1,31 @@
+clcache is written in the Python programming language, which in principle requires no dedicated compilation step. The script can be used as is. However, most approaches to [[integrating clcache|Integrating clcache]] into a build system benefit from having a callable program (e.g. an executable) available.
+
+### Installing an executable file via Chocolatey
+
+If you have [Chocolatey](https://chocolatey.org) installed, this is the easiest way to install clcache. Simply run
+
+```dos
+choco install clcache
+```
+
+The package is automatically generated using AppVeyor by the [ESSS/clcache-builder project](https://github.com/ESSS/clcache-builder).
+
+### Generating an executable via PyInstaller
+
+You can also generate a self-contained `clcache.exe` file yourself using [PyInstaller](http://www.pyinstaller.org). If you don't have it already, installing PyInstaller is usually a matter of running
+
+```dos
+pip install pyinstaller
+```
+
+Afterwards, you can generate an executable by running
+
+```dos
+pyinstaller clcache.py
+```
+
+This will put the resulting `clcache.exe` binary and all its dependencies into
+a `dist\clcache` subdirectory. 
+
+*Note:* The `--onefile` argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the [[Caveats]] wiki page for some further discussion
+
