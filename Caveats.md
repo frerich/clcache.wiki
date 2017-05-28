@@ -30,6 +30,13 @@ If you don't want to modify these properties in your `.vcxproj` file you pass th
 msbuild.exe /p:TrackFileAccess=false /p:CLToolExe=clcache.exe /p:CLToolPath=c:\path\to\the\clcache
 ```
 
+### Race conditions when writing to `.tlog` files
+
+The file tracking functionality of Visual Studio [mentioned earlier](#no-cache-hits-when-building-via-visual-studio-ide-or-msbuild) can cause [a different symptom](.../../issues/265) which causes an error message to be written to the standard output looking like
+
+> FileTracker : error FTK1011: could not create the new file tracking log file: [...].1.tlog. The file exists.
+
+This appears to be a [known defect](https://connect.microsoft.com/VisualStudio/feedback/details/1655214/msbuild-tracker-exe-race-condition-when-called-in-parallel-for-instances-of-the-same-exe) in MSbuild; the workaround is to disable file access tracking as [described above](#no-cache-hits-when-building-via-visual-studio-ide-or-msbuild).
 
 ### Slow performance when using a clcache executable built via [PyInstaller](http://www.pyinstaller.org/)
 
