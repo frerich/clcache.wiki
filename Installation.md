@@ -10,6 +10,14 @@ choco install clcache
 
 The package is automatically generated using AppVeyor by the [ESSS/clcache-builder project](https://github.com/ESSS/clcache-builder).
 
+### Installing an executable file via Nuget
+
+You can also use the [NuGet](https://www.nuget.org/) package manager to install the [clcache package](https://www.nuget.org/packages/clcache). To do so, simply run the following command int he NuGet package manager console:
+
+```dos
+PM> Install-Package clcache
+```
+
 ### Generating an executable via PyInstaller
 
 You can also generate a self-contained `clcache.exe` file yourself using [PyInstaller](http://www.pyinstaller.org). If you don't have it already, installing PyInstaller is usually a matter of running
