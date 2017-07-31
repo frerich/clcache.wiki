@@ -2,6 +2,8 @@ clcache is written in the Python programming language, which in principle requir
 
 ### Installing an executable file via Chocolatey
 
+*This appears to be [defunct](https://github.com/frerich/clcache/issues/279) right now.*
+
 If you have [Chocolatey](https://chocolatey.org) installed, this is the easiest way to install clcache. Simply run
 
 ```dos
