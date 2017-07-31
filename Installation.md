@@ -12,10 +12,18 @@ The package is automatically generated using AppVeyor by the [ESSS/clcache-build
 
 ### Installing an executable file via Nuget
 
-You can also use the [NuGet](https://www.nuget.org/) package manager to install the [clcache package](https://www.nuget.org/packages/clcache). To do so, simply run the following command int he NuGet package manager console:
+You can also use the [NuGet](https://www.nuget.org/) package manager to install the [clcache package](https://www.nuget.org/packages/clcache). To do so, simply run the following command in the NuGet package manager console:
 
 ```dos
 PM> Install-Package clcache
+```
+
+### Installing an executable via pip
+
+You can also use the standard Python utility `pip` to install clcache. To do so, simply run the following command in a console window:
+
+```dos
+C:\>pip install git+https://github.com/frerich/clcache.git
 ```
 
 ### Generating an executable via PyInstaller
