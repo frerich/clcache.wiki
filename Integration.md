@@ -1,5 +1,17 @@
 There are various approaches to integrating clcache in a build system. In principle, about any build system works with clcache but there are some things to consider.
 
+### CMake Integration
+
+Make sure that you have a recent Python installed. Then, just run the following in a powershell prompt:
+
+```
+pip install git+https://github.com/frerich/clcache.git
+$env:CC = "clcache"
+$env:CXX = "clcache"
+
+cmake --build .
+```
+
 ### Generic Integration
 
 A generic approach to integrating clcache into a build process is to
