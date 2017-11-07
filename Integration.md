@@ -24,7 +24,7 @@ This way, most build systems will pick up clcache transparently by calling `cl.e
 
 ### Distutils Integration
 
-Clcache will automatically monkeypatch distutils if the `USE_CLCACHE` environment variable is set to 1.
+Clcache will automatically monkeypatch distutils if the `USE_CLCACHE` environment variable is set to `1`.
 
 ```
 pip install git+https://github.com/frerich/clcache.git
