@@ -22,6 +22,15 @@ A generic approach to integrating clcache into a build process is to
 
 This way, most build systems will pick up clcache transparently by calling `cl.exe` as before, and clcache will forward calls to the original compiler as needed by scanning the `PATH` environment variable for another executable named `cl.exe`.
 
+### Distutils Integration
+
+Clcache will automatically monkeypatch distutils if the `USE_CLCACHE` environment variable is set to 1.
+
+```
+pip install git+https://github.com/frerich/clcache.git
+$env:USE_CLCACHE = "1"
+```
+
 ### Integration for Visual Studio
 
 Some users have reported (see e.g. [#18](../issues/18)) that in order to make Visual Studio pick up `clcache`, the original compiler binary needs to be moved out of the way and replaced with an [[executable file|Installation]]:
