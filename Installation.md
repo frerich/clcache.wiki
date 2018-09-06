@@ -25,6 +25,12 @@ PM> Install-Package clcache
 You can also use the standard Python utility `pip` to install clcache. To do so, simply run the following command in a console window:
 
 ```dos
+C:\>pip install ccache
+```
+
+You can also install the most recent development build straight from the source code repository by running:
+
+```dos
 C:\>pip install git+https://github.com/frerich/clcache.git
 ```
 
