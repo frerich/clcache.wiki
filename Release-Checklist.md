@@ -13,7 +13,7 @@
     1. mention significant changes; at the very least, reference the `CHANGELOG.md` file for detailed list of changes
     1. Attach the `SHA256SUM`, `clcache-X.Y.Z.zip` and `clcache.X.Y.Z.nupkg` files to the release.
     1. Publish the release!
-1. Publish the new version of the [clcache PyPI package](https://pypi.org/project/clcache/) by running (in a virtual environment):
+1. Publish the new version of the [clcache PyPI package](https://pypi.org/project/clcache/). [A tutorial](https://packaging.python.org/tutorials/packaging-projects/) is available for this, the rusty three-line guide is to run (in a virtual environment):
     ```
     pip install wheel twine
     python setup.py bdist_wheel sdist
