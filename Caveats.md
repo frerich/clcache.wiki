@@ -59,3 +59,12 @@ $ python clcachesrv.py --exclude \\build\\
 ```
 
 Usually, there is no benefit in caching hash sums of file sin build directories - instead, just the include files of standard libraries (e.g. the C++ library or common 3rd party libraries) need to be considered.
+
+### Changes to INCLUDE and LIBPATH environment variables are not detected ###
+
+If the INCLUDE (for #include statements) or LIBPATH (for #using statements) environment variables are changed between compilations `clcache` will not notice, and may erroneously return a cached object file that was compiled with a different settings.  The most likely reason for a change in these variables is switching between different installations of Visual Studio.  
+
+Workrounds include:
+* clearing the cache when changing the variables
+* setting `CLCACHE_NODIRECT`. This will force `clcache` to run the preprocessor and base the caching on its output.  The preprocessor will respond correctly to changes in INCLUDE.  Note that this only handles changes to INCLUDE (but if your code doesn't use `#using`, that is all you care about).
+
