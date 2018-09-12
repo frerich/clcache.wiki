@@ -62,7 +62,7 @@ Usually, there is no benefit in caching hash sums of file sin build directories 
 
 ### Changes to INCLUDE and LIBPATH environment variables are not detected ###
 
-If the INCLUDE (for #include statements) or LIBPATH (for #using statements) environment variables are changed between compilations `clcache` will not notice, and may erroneously return a cached object file that was compiled with a different settings.  The most likely reason for a change in these variables is switching between different installations of Visual Studio.  
+If the INCLUDE (for `#include` statements) or LIBPATH (for `#using` statements) environment variables are changed between compilations `clcache` will not notice, and may erroneously return a cached object file that was compiled with a different settings.  The most likely reason for a change in these variables is switching between different installations of Visual Studio.  
 
 Workrounds include:
 * clearing the cache when changing the variables
