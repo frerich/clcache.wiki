@@ -45,7 +45,7 @@ pip install pyinstaller
 Afterwards, you can generate an executable by running
 
 ```dos
-pyinstaller clcache.py
+pyinstaller pyinstaller\clcache_main.py
 ```
 
 This will put the resulting `clcache.exe` binary and all its dependencies into
