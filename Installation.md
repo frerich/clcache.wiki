@@ -1,5 +1,14 @@
 clcache is written in the Python programming language, which in principle requires no dedicated installation step. The script can be used as is. However, most approaches to [[integrating clcache|Integration]] into a build system benefit from having a callable program (e.g. an executable) available.
 
+### Installing an executable file via Chocolatey
+
+If you have [Chocolatey](https://chocolatey.org) installed, this is the easiest way to install clcache. Obtain the `.nupkg` release and install it from a local file by using:
+
+```dos
+curl -L https://github.com/frerich/clcache/releases/download/v4.2.0/clcache.4.2.0.nupkg --output clcache.4.2.0.nupkg
+choco install clcache --source=.
+```
+
 ### Installing an executable file via Nuget
 
 You can also use the [NuGet](https://www.nuget.org/) package manager to install the [clcache package](https://www.nuget.org/packages/clcache). To do so, simply run the following command in the NuGet package manager console:
